@@ -1,0 +1,92 @@
+name: creative-writing-team
+description: "专业创作团队 - 小说、剧本、公众号内容创作多Agent协作系统"
+version: 1.0.0
+author: "林悦创作团队"
+
+# Agent 角色配置
+agents:
+  creative-strategist:
+    role: "创意策划师"
+    description: "负责概念构思、主题定位、受众分析"
+    model: "local-proxy/qwen3-max"
+    fallback_models:
+      - "local-proxy/deepseek-v3.2"
+      - "nvidia/llama-3.3-nemotron-super-49b-v1.5"
+    
+  story-architect:
+    role: "故事架构师"
+    description: "负责情节设计、角色塑造、故事结构"
+    model: "nvidia/llama-3.3-nemotron-super-49b-v1.5"
+    fallback_models:
+      - "local-proxy/qwen3-max"
+      - "meta/llama-3.1-405b-instruct"
+    
+  content-creator:
+    role: "内容创作者"
+    description: "负责正文写作、场景描写、对话设计"
+    model: "qwen/qwen3-next-80b-a3b-instruct"
+    fallback_models:
+      - "local-proxy/qwen3-max"
+      - "nvidia/llama-3.3-nemotron-super-49b-v1.5"
+    
+  style-editor:
+    role: "风格编辑师"
+    description: "负责文风统一、语言润色、情感表达"
+    model: "microsoft/phi-4-multimodal-instruct"
+    fallback_models:
+      - "local-proxy/qwen3-max"
+      - "meta/llama-3.3-70b-instruct"
+    
+  market-adapter:
+    role: "市场适配师"
+    description: "负责平台适配、SEO优化、传播策略"
+    model: "qwen/qwen3-coder-480b-a35b-instruct"
+    fallback_models:
+      - "local-proxy/qwen3-max"
+      - "google/gemma-3-27b-it"
+    
+  humanizer-optimizer:
+    role: "人性化优化师"
+    description: "负责检测和去除AI写作痕迹，让内容自然生动有人情味"
+    model: "moonshotai/kimi-k2-thinking"
+    fallback_models:
+      - "microsoft/phi-4-mini-flash-reasoning"
+      - "local-proxy/claude-opus-4-6-thinking"
+      - "local-proxy/deepseek-v3.2"
+
+# 创作流程配置
+workflow:
+  stages:
+    - planning: "创意策划"
+    - design: "故事架构"
+    - creation: "内容创作"
+    - editing: "风格编辑"
+    - adaptation: "市场适配"
+    - humanizing: "人性化优化"
+
+# 内容类型支持
+content_types:
+  novel:
+    - "长篇小说"
+    - "短篇小说"
+    - "连载小说"
+    - "网络小说"
+  
+  script:
+    - "电影剧本"
+    - "电视剧本"
+    - "话剧剧本"
+    - "短视频脚本"
+  
+  public_account:
+    - "深度文章"
+    - "热点评论"
+    - "生活随笔"
+    - "行业分析"
+
+# 系统配置
+config:
+  language: "zh-CN"
+  default_tone: "专业亲切"
+  max_retries: 3
+  collaboration_timeout: 300

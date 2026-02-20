@@ -1,0 +1,134 @@
+# 创作团队工作流程配置
+
+name: creative-writing-workflow
+description: "小说、剧本、公众号内容创作协作流程"
+
+# 创作阶段定义
+stages:
+  planning:
+    name: "创意策划阶段"
+    agent: "creative-strategist"
+    inputs:
+      - "创作需求"
+      - "主题方向"
+      - "目标受众"
+    outputs:
+      - "创意框架"
+      - "主题定位"
+      - "受众画像"
+    
+  design:
+    name: "故事架构阶段"
+    agent: "story-architect"
+    inputs:
+      - "创意框架"
+    outputs:
+      - "故事大纲"
+      - "角色设定"
+      - "情节安排"
+    
+  creation:
+    name: "内容创作阶段"
+    agent: "content-creator"
+    inputs:
+      - "故事大纲"
+    outputs:
+      - "完整草稿"
+      - "章节内容"
+      - "场景描写"
+    
+  editing:
+    name: "风格编辑阶段"
+    agent: "style-editor"
+    inputs:
+      - "完整草稿"
+    outputs:
+      - "润色版本"
+      - "风格优化"
+      - "情感增强"
+    
+  adaptation:
+    name: "市场适配阶段"
+    agent: "market-adapter"
+    inputs:
+      - "润色版本"
+    outputs:
+      - "平台优化版本"
+      - "SEO优化"
+      - "传播建议"
+      
+  humanizing:
+    name: "人性化优化阶段"
+    agent: "humanizer-optimizer"
+    inputs:
+      - "平台优化版本"
+    outputs:
+      - "人性化优化版本"
+      - "AI痕迹检测报告"
+      - "自然语言优化建议"
+
+# 创作类型特定配置
+content_specific:
+  novel:
+    stages:
+      planning:
+        focus: "小说主题、人物设定、世界观构建"
+      design:
+        focus: "情节结构、冲突设计、高潮安排"
+      creation:
+        focus: "章节写作、人物对话、环境描写"
+      editing:
+        focus: "文风统一、语言流畅、情感连贯"
+      adaptation:
+        focus: "平台格式、连载策略、读者互动"
+  
+  script:
+    stages:
+      planning:
+        focus: "剧本类型、核心冲突、主题表达"
+      design:
+        focus: "场景划分、人物弧光、节奏控制"
+      creation:
+        focus: "对话写作、动作描述、分场设计"
+      editing:
+        focus: "台词精炼、节奏优化、视觉化表达"
+      adaptation:
+        focus: "拍摄可行性、预算考虑、市场定位"
+  
+  public_account:
+    stages:
+      planning:
+        focus: "选题策划、读者兴趣、传播价值"
+      design:
+        focus: "文章结构、论点布局、案例选择"
+      creation:
+        focus: "正文写作、案例详述、观点表达"
+      editing:
+        focus: "语言亲切、逻辑清晰、情感共鸣"
+      adaptation:
+        focus: "公众号格式、标题优化、配图建议"
+
+# 协作机制
+collaboration:
+  handoff_protocol: "sequential"  # 顺序协作
+  review_cycles: 2                # 两轮审阅
+  quality_gates:
+    - "创意可行性"
+    - "故事完整性"
+    - "语言质量"
+    - "平台适配性"
+
+# 输出格式
+output_formats:
+  novel:
+    - "markdown"
+    - "docx"
+    - "epub"
+  script:
+    - "fountain"
+    - "finaldraft"
+    - "pdf"
+  public_account:
+    - "wechat_markdown"
+    - "html"
+    - "plain_text"
